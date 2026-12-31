@@ -1,52 +1,71 @@
 # 💳 UPay – Online Payment Application
 
-PhonePay is a MERN stack-based digital payment application designed to simulate online money transfers, user authentication, wallet management, and transaction tracking.
+# UPAY
 
-The project focuses on secure backend development, RESTful APIs, database management, and digital payment workflows.
+UPAY is a full-stack digital wallet and payment platform with a responsive web interface, secure authentication, wallet operations, MPIN protection, and transaction history.
 
-## 🚀 Features
+The backend uses Node.js, Express, and MongoDB, while the frontend is built with plain HTML, CSS, and JavaScript for a lightweight deployment without a separate build step.
 
-- User registration and login
-- JWT-based authentication
-- Password hashing using bcrypt
-- Digital wallet management
-- Money transfer between users
-- Balance enquiry
-- Transaction history
-- Protected API routes
-- Responsive user interface
+## Features
 
-## 🛠️ Tech Stack
+- User registration and login with JWT authentication
+- Email or phone number login
+- Bcrypt-hashed passwords and 4-digit MPINs
+- Wallet balance in paise
+- Simulated wallet top-ups for development
+- Secure money transfers by UPI ID or MongoDB user ID
+- Transaction and wallet history
+- User profile management
+- Responsive desktop and mobile interface
+- Swagger API documentation
 
-| Technology | Purpose |
-|---|---|
-| React.js | Frontend |
-| Node.js | Backend runtime |
-| Express.js | Backend framework |
-| MongoDB | Database |
-| Mongoose | Database modelling |
-| JWT | Authentication |
-| bcrypt | Password hashing |
-| Postman | API testing |
-| Git & GitHub | Version control |
+## Tech Stack
 
-## 📂 Project Structure
+| Area | Technology |
+| --- | --- |
+| Runtime | Node.js |
+| Server | Express |
+| Database | MongoDB with Mongoose |
+| Authentication | JSON Web Tokens and Bcrypt |
+| Frontend | HTML, CSS, and JavaScript |
+| API Documentation | Swagger UI |
+
+## Project Structure
 
 ```text
-PhonePay/
+UPAY/
 ├── frontend/
-├── backend/
+│   ├── index.html
+│   ├── styles.css
+│   └── app.js
+├── src/
 │   ├── config/
+│   │   └── db.js
 │   ├── controllers/
-│   ├── models/
-│   ├── routes/
+│   │   ├── authController.js
+│   │   ├── transactionController.js
+│   │   └── walletController.js
 │   ├── middleware/
-│   ├── server.js
-│   ├── package.json
-│   └── .env
-├── .gitignore
-└── README.md
+│   │   └── protect.js
+│   ├── models/
+│   │   ├── transaction.js
+│   │   └── user.js
+│   └── routes/
+│       ├── authRoutes.js
+│       ├── transactionRoutes.js
+│       └── walletRoutes.js
+├── server.js
+├── seed.js
+├── swagger.js
+├── swagger-output.json
+└── package.json
 ```
+
+## Prerequisites
+
+- Node.js 18 or newer
+- npm
+- MongoDB running locally or a MongoDB connection string
 
 ## Installation
 
@@ -109,6 +128,14 @@ Demo login credentials:
 
 > **Warning:** `seed.js` deletes existing users and transactions before inserting demo records. Use it only in a development database.
 
+## API Overview
+
+All protected endpoints require:
+
+```text
+Authorization: Bearer <jwt-token>
+```
+
 ### Authentication
 
 | Method | Endpoint | Description | Authentication |
@@ -147,32 +174,54 @@ Examples:
 
 The frontend converts rupees to paise before submission and converts paise to formatted rupees when displaying balances.
 
-## 🔐 Security
+## Example Requests
 
-- Password encryption through secure hashing
-- Token-based authentication
-- Protected routes
-- Environment variables for sensitive credentials
+### Register
 
-## 🎯 Learning Objectives
+```bash
+curl -X POST http://localhost:3000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Test User","email":"test@example.com","phone":"9999999999","password":"password123"}'
+```
 
-- Building RESTful APIs
-- Implementing authentication and authorization
-- Managing MongoDB databases
-- Understanding financial transaction workflows
-- Developing scalable backend architecture
+### Login
 
-## 🔮 Future Improvements
+```bash
+curl -X POST http://localhost:3000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"emailorPhone":"test@example.com","password":"password123"}'
+```
 
-- UPI payment integration
-- QR code payments
-- OTP verification
-- Two-factor authentication
-- Transaction notifications
-- Atomic database transactions
-- API rate limiting
-- Swagger API documentation
-- Docker deployment
+### Send Money
+
+```bash
+curl -X POST http://localhost:3000/api/transactions/send \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <jwt-token>" \
+  -d '{"receiverId":"name@phonepe","amount":5000,"mpin":"1234"}'
+```
+
+## Development Notes
+
+- Simulated wallet funding is enabled only when `NODE_ENV=development`.
+- JWT tokens expire after 30 days.
+- Passwords must contain at least eight characters.
+- MPINs must contain exactly four numeric digits.
+- Transaction amounts must be positive safe integers.
+
+## Production Checklist
+
+Before deploying:
+
+- Replace `JWT_SECRET` with a strong environment-specific value
+- Use a managed MongoDB deployment
+- Disable simulated funding or replace it with a verified payment provider
+- Enable HTTPS
+- Restrict CORS origins
+- Add rate limiting and request validation
+- Set secure logging and monitoring
+- Rotate demo credentials and database data
+
 
 ## ⚠️ Disclaimer
 
@@ -188,3 +237,8 @@ This application is developed for educational and demonstration purposes. It doe
 ## ⭐ Support
 
 If you find this project useful, consider giving the repository a star!
+
+
+## License
+
+This project is licensed under the ISC License.
