@@ -1,4 +1,4 @@
-# 💳 PhonePay – Online Payment Application
+# 💳 UPay – Online Payment Application
 
 PhonePay is a MERN stack-based digital payment application designed to simulate online money transfers, user authentication, wallet management, and transaction tracking.
 
