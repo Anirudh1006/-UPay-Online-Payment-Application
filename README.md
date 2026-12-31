@@ -48,45 +48,104 @@ PhonePay/
 └── README.md
 ```
 
-## ⚙️ Installation and Setup
+## Installation
 
-### 1. Clone the repository
+1. Clone the repository:
 
 ```bash
 git clone <repository-url>
-cd PhonePay
+cd UPAY
 ```
 
-### 2. Install backend dependencies
+2. Install dependencies:
 
 ```bash
-cd backend
 npm install
 ```
 
-### 3. Configure environment variables
-
-Create a `.env` file inside the backend directory.
+3. Create a `.env` file in the project root:
 
 ```env
 PORT=3000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
+MONGO_URL=mongodb://127.0.0.1:27017/phonepay
+JWT_SECRET=replace_with_a_long_random_secret
+NODE_ENV=development
 ```
 
-### 4. Start the backend server
+4. Start MongoDB.
+
+5. Start the application:
+
+```bash
+npm start
+```
+
+For development with automatic restarts:
 
 ```bash
 npm run dev
 ```
 
-### 5. Start the frontend
+Open:
+
+- Web application: `http://localhost:3000`
+- Swagger documentation: `http://localhost:3000/api-docs`
+
+## Database Seeding
+
+The seed script creates three demo users and three successful sample transactions.
 
 ```bash
-cd ../frontend
-npm install
-npm run dev
+npm run seed
 ```
+
+Demo login credentials:
+
+| Email | Password | MPIN |
+| --- | --- | --- |
+| `anish@example.com` | `password123` | `1234` |
+| `priya@example.com` | `password123` | `1234` |
+| `rahul@example.com` | `password123` | `1234` |
+
+> **Warning:** `seed.js` deletes existing users and transactions before inserting demo records. Use it only in a development database.
+
+### Authentication
+
+| Method | Endpoint | Description | Authentication |
+| --- | --- | --- | --- |
+| `POST` | `/api/auth/register` | Register a user | No |
+| `POST` | `/api/auth/login` | Login with email or phone | No |
+| `POST` | `/api/auth/profile` | Get the current user profile | Yes |
+| `POST` | `/api/auth/set-mpin` | Set a 4-digit MPIN | Yes |
+| `POST` | `/api/auth/verify-mpin` | Verify the current MPIN | Yes |
+
+### Wallet
+
+| Method | Endpoint | Description | Authentication |
+| --- | --- | --- | --- |
+| `GET` | `/api/wallet/balance` | Get wallet balance | Yes |
+| `POST` | `/api/wallet/add-money` | Add simulated funds | Yes |
+| `GET` | `/api/wallet/history` | Get wallet transaction history | Yes |
+
+### Transactions
+
+| Method | Endpoint | Description | Authentication |
+| --- | --- | --- | --- |
+| `POST` | `/api/transactions/send` | Transfer money | Yes |
+| `GET` | `/api/transactions/history` | Get transaction history | Yes |
+| `GET` | `/api/transactions/:id` | Get a transaction by ID | Yes |
+
+## Money Units
+
+UPAY stores and accepts monetary amounts in **paise** in API responses and database records.
+
+Examples:
+
+- `100` paise = ₹1
+- `1000` paise = ₹10
+- `100000` paise = ₹1000
+
+The frontend converts rupees to paise before submission and converts paise to formatted rupees when displaying balances.
 
 ## 🔐 Security
 
