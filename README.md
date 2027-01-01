@@ -223,3 +223,10 @@ Before deploying:
 ## License
 
 This project is licensed under the ISC License.
+
+## 👨‍💻 Author
+
+**Anirudh Kumar Thakur**
+
+- GitHub: [Anirudh1006](https://github.com/Anirudh1006)
+- LinkedIn: [Connect with me](https://www.linkedin.com/in/anirudh1010/)
